@@ -1,344 +1,138 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>To My Love 💕</title>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap"
-        rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>My Universe 💕</title>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Dancing+Script:wght@700&family=Poppins:wght@300;600&family=Special+Elite&display=swap" rel="stylesheet">
     <style>
-        :root {
-            --primary: #ff4d6d;
-            --accent: #c9184a;
-            --glass: rgba(255, 255, 255, 0.9);
-        }
-
+        :root { --primary: #ff4d6d; --accent: #c9184a; }
         body {
-            margin: 0;
-            font-family: 'Poppins', sans-serif;
-            background: linear-gradient(45deg, #ff9a9e 0%, #fecfef 100%);
-            color: #333;
-            overflow-x: hidden;
+            margin: 0; font-family: 'Poppins', sans-serif;
+            background: #000; color: #fff;
+            display: flex; flex-direction: column; align-items: center; overflow-x: hidden;
+            min-height: 100vh;
+        }
+        
+        /* Mobile Overlay - Music Fix */
+        #loader {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, #ff4d6d, #c9184a);
+            z-index: 9999; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; text-align: center;
         }
 
-        /* Floating Hearts Animation */
-        .hearts-container {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            pointer-events: none;
+        .container { width: 95%; max-width: 450px; display: none; padding-bottom: 50px; }
+        
+        /* Gallery Fix for Mobile */
+        .photo-card {
+            background: rgba(255,255,255,0.1); border-radius: 20px;
+            padding: 10px; border: 1px solid rgba(255,255,255,0.2);
+            margin-top: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
         }
-
-        .heart {
-            position: absolute;
-            color: var(--primary);
-            animation: float 5s linear infinite;
-            opacity: 0;
+        .img-container {
+            height: 400px; width: 100%; background: #111;
+            border-radius: 15px; overflow: hidden; position: relative;
         }
-
-        @keyframes float {
-            0% {
-                transform: translateY(100vh) scale(0);
-                opacity: 0;
-            }
-
-            50% {
-                opacity: 0.8;
-            }
-
-            100% {
-                transform: translateY(-10vh) scale(1.2);
-                opacity: 0;
-            }
-        }
-
-        .container {
-            max-width: 600px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-
-        header {
-            text-align: center;
-            padding: 40px 0;
-        }
-
-        h1 {
-            font-family: 'Dancing Script', cursive;
-            font-size: 3.5rem;
-            color: var(--accent);
-            margin: 0;
-        }
-
-        /* Card Styles */
-        .card {
-            background: var(--glass);
-            backdrop-filter: blur(10px);
-            border-radius: 25px;
-            padding: 25px;
-            margin-bottom: 30px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-            text-align: center;
-            border: 1px solid rgba(255, 255, 255, 0.5);
-        }
-
-        h2 {
-            font-family: 'Dancing Script', cursive;
-            font-size: 2rem;
-            color: var(--accent);
-        }
-
-        /* Timer Display */
-        .countdown-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 10px;
-        }
-
-        .count-box {
-            background: white;
-            padding: 10px;
-            border-radius: 15px;
-            border: 1px solid #ffccd5;
-        }
-
-        .count-number {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--primary);
-            display: block;
-        }
-
-        .count-label {
-            font-size: 0.7rem;
-            color: #777;
-            text-transform: uppercase;
-        }
-
-        /* GALLERY FIX: Isse sar nahi katega */
-        .photo-wrapper {
-            position: relative;
-            border-radius: 20px;
-            overflow: hidden;
-            height: 450px;
-            /* Adjust height if needed */
-            background: #000;
-        }
-
         .slide {
-            display: none;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            /* Photo box ko poora bharegi */
-            object-position: center top;
-            /* ✨ YE FIX HAI: Photo hamesha upar se dikhegi */
-            animation: fadeEffect 0.8s ease;
+            width: 100%; height: 100%; object-fit: contain; /* No cutting */
+            display: none; position: absolute; top: 0; left: 0;
+        }
+        .slide.active { display: block; }
+
+        .btn {
+            background: var(--primary); color: white; border: none;
+            padding: 12px 25px; border-radius: 50px; font-weight: bold;
+            margin: 10px; cursor: pointer;
         }
 
-        .slide.active {
-            display: block;
-        }
+        /* Envelope */
+        .env-wrapper { position: relative; width: 280px; height: 160px; background: var(--accent); margin: 60px auto 120px; border-radius: 0 0 10px 10px; cursor: pointer; }
+        .env-wrapper::before { content: ""; position: absolute; top: 0; z-index: 4; border-top: 90px solid var(--primary); border-left: 140px solid transparent; border-right: 140px solid transparent; transform-origin: top; transition: 0.5s; }
+        .env-wrapper.open::before { transform: rotateX(180deg); z-index: 1; }
+        .letter { position: absolute; bottom: 5px; left: 10px; width: 260px; height: 140px; background: #fff; padding: 15px; color: #333; font-family: 'Special Elite'; transition: 0.8s; z-index: 2; font-size: 0.8rem; border: 1px solid #ddd; }
+        .env-wrapper.open .letter { transform: translateY(-160px); height: 320px; z-index: 5; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
 
-        @keyframes fadeEffect {
-            from {
-                opacity: 0;
-            }
-
-            to {
-                opacity: 1;
-            }
-        }
-
-        /* Controls */
-        .nav-btn {
-            background: var(--primary);
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 20px;
-            margin: 10px 5px;
-            cursor: pointer;
-            font-weight: 600;
-        }
-
-        /* Floating Music Button */
-        .music-btn {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            width: 55px;
-            height: 55px;
-            background: var(--primary);
-            border-radius: 50%;
-            border: none;
-            color: white;
-            font-size: 22px;
-            cursor: pointer;
-            z-index: 1000;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-        }
-
-        .playing {
-            animation: pulse 1.5s infinite;
-        }
-
-        @keyframes pulse {
-            0% {
-                transform: scale(1);
-            }
-
-            50% {
-                transform: scale(1.1);
-            }
-
-            100% {
-                transform: scale(1);
-            }
-        }
-
-        /* Coupons */
-        .coupon {
-            background: white;
-            border: 2px dashed var(--primary);
-            padding: 20px;
-            border-radius: 15px;
-            margin: 10px 0;
-            position: relative;
-            cursor: pointer;
-            overflow: hidden;
-        }
-
-        .overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: var(--primary);
-            color: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: 0.5s;
-        }
-
-        .coupon.open .overlay {
-            transform: translateY(-100%);
-        }
+        .heart { position: fixed; color: #ff4d6d; animation: float 5s linear infinite; pointer-events: none; z-index: 0; }
+        @keyframes float { 0% { transform: translateY(110vh); opacity: 0; } 50% { opacity: 0.8; } 100% { transform: translateY(-10vh); opacity: 0; } }
     </style>
 </head>
-
 <body>
 
-    <audio id="loveSong" loop>
-        <source src="song.mp3.mp3" type="audio/mpeg">
-    </audio>
+    <div id="loader">
+        <h2 style="font-family: 'Dancing Script'; font-size: 2.5rem;">For My Special One ❤️</h2>
+        <button class="btn" style="font-size: 1.2rem; padding: 15px 40px;" onclick="start()">Open Surprise ✨</button>
+    </div>
 
-    <button class="music-btn" id="musicBtn" onclick="toggleMusic()">🎵</button>
-    <div class="hearts-container" id="hearts"></div>
+    <audio id="music" loop><source src="song.mp3" type="audio/mpeg"></audio>
 
-    <div class="container">
-        <header>
-            <h1>💕 Together Forever 💕</h1>
-        </header>
+    <div class="container" id="content">
+        <h1 style="text-align:center; font-family:'Dancing Script'; color:var(--primary); font-size: 3rem;">Forever Yours</h1>
 
-        <div class="card">
-            <h2>⏳ Since We Started ⏳</h2>
-            <div class="countdown-grid">
-                <div class="count-box"><span class="count-number" id="days">0</span><span
-                        class="count-label">Days</span></div>
-                <div class="count-box"><span class="count-number" id="hours">0</span><span
-                        class="count-label">Hrs</span></div>
-                <div class="count-box"><span class="count-number" id="mins">0</span><span
-                        class="count-label">Mins</span></div>
-                <div class="count-box"><span class="count-number" id="secs">0</span><span
-                        class="count-label">Secs</span></div>
+        <div class="photo-card">
+            <div class="img-container">
+                <img src="pic1.jpg" class="slide active">
+                <img src="pic2.jpg" class="slide">
+                <img src="pic3.jpg" class="slide">
+            </div>
+            <div style="text-align:center; margin-top:10px;">
+                <button class="btn" onclick="move(-1)">←</button>
+                <button class="btn" onclick="move(1)">→</button>
             </div>
         </div>
 
-        <div class="card">
-            <h2>📸 Our Happy Moments 📸</h2>
-            <div class="photo-wrapper">
-                <img src="pic2.jpg.jpeg" class="slide active">
-                <img src="pic3.jpg.jpeg" class="slide">
-                <img src="pic4.jpg (2).jpeg" class="slide">
-            </div>
-            <button class="nav-btn" onclick="moveSlide(-1)">← Prev</button>
-            <button class="nav-btn" onclick="moveSlide(1)">Next →</button>
+        <div style="text-align: center; margin-top: 20px;">
+            <button class="btn" onclick="showInfinity()">Our Infinity ♾️</button>
+            <div id="infText" style="font-family: 'Caveat'; font-size: 1.5rem; color: #ffccd5; min-height: 40px;"></div>
         </div>
 
-        <div class="card">
-            <h2>💝 Open Your Gifts 💝</h2>
-            <div class="coupon" onclick="this.classList.add('open')">
-                <div class="overlay">CLICK TO OPEN ✨</div>
-                <b>Unlimited Free Hugs ❤️</b>
-            </div>
-            <div class="coupon" onclick="this.classList.add('open')">
-                <div class="overlay">CLICK TO OPEN ✨</div>
-                <b>One Romantic Date 🌹</b>
-            </div>
+        <div class="env-wrapper" id="env" onclick="openLetter()">
+            <div class="letter"><div id="type"></div></div>
         </div>
     </div>
 
     <script>
-        // 1. Hearts Logic
-        function createHeart() {
-            const container = document.getElementById('hearts');
-            const heart = document.createElement('div');
-            heart.className = 'heart';
-            heart.innerHTML = '❤️';
-            heart.style.left = Math.random() * 100 + 'vw';
-            heart.style.fontSize = (Math.random() * 15 + 10) + 'px';
-            heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
-            container.appendChild(heart);
-            setTimeout(() => heart.remove(), 5000);
+        function start() {
+            document.getElementById('loader').style.display = 'none';
+            document.getElementById('content').style.display = 'block';
+            const m = document.getElementById('music');
+            m.play().catch(() => { /* Handle auto-play block */ });
+            setInterval(createHeart, 400);
         }
-        setInterval(createHeart, 300);
 
-        // 2. Timer Logic (APNI DATE YAHA SET KAREIN)
-        const startDate = new Date("2024-01-01T00:00:00");
-
-        function updateTimer() {
-            const now = new Date();
-            const diff = now - startDate;
-            document.getElementById('days').innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
-            document.getElementById('hours').innerText = Math.floor((diff / (1000 * 60 * 60)) % 24);
-            document.getElementById('mins').innerText = Math.floor((diff / 1000 / 60) % 60);
-            document.getElementById('secs').innerText = Math.floor((diff / 1000) % 60);
+        function move(n) {
+            const s = document.querySelectorAll('.slide');
+            s[idx].classList.remove('active');
+            idx = (idx + n + s.length) % s.length;
+            s[idx].classList.add('active');
         }
-        setInterval(updateTimer, 1000);
-        updateTimer();
+        let idx = 0;
 
-        // 3. Music Logic
-        const song = document.getElementById('loveSong');
-        const mBtn = document.getElementById('musicBtn');
-        function toggleMusic() {
-            if (song.paused) {
-                song.play();
-                mBtn.innerHTML = "⏸️";
-                mBtn.classList.add('playing');
-            } else {
-                song.pause();
-                mBtn.innerHTML = "🎵";
-                mBtn.classList.remove('playing');
+        function showInfinity() {
+            const lines = ["You are my home. ❤️", "My today and all of my tomorrows. ♾️", "I love you more than words can say."];
+            document.getElementById("infText").innerText = lines[Math.floor(Math.random()*lines.length)];
+        }
+
+        const msg = "Dearest [Name],\n\nYou mean the world to me. Thank you for every smile and every moment. I promise to be yours forever.\n\nLove, [Your Name] ❤️";
+        let char = 0;
+        function typeWriter() {
+            if (char < msg.length) {
+                document.getElementById("type").innerHTML += msg.charAt(char);
+                char++; setTimeout(typeWriter, 50);
             }
         }
+        function openLetter() {
+            document.getElementById('env').classList.add('open');
+            setTimeout(typeWriter, 1000);
+        }
 
-        // 4. Gallery Logic
-        let currentIdx = 0;
-        const slides = document.querySelectorAll('.slide');
-        function moveSlide(n) {
-            slides[currentIdx].classList.remove('active');
-            currentIdx = (currentIdx + n + slides.length) % slides.length;
-            slides[currentIdx].classList.add('active');
+        function createHeart() {
+            const h = document.createElement('div');
+            h.className = 'heart'; h.innerHTML = '❤️';
+            h.style.left = Math.random()*100+'vw'; h.style.fontSize = Math.random()*20+10+'px';
+            document.body.appendChild(h);
+            setTimeout(() => h.remove(), 5000);
         }
     </script>
 </body>
-
 </html>
